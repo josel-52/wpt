@@ -8,6 +8,42 @@ export type CredentialMediationRequirement =
   | "silent";
 
 /**
+ * Configuration for makeGetOptions function
+ */
+export interface MakeGetOptionsConfig {
+  /**
+   * Protocol(s) to use for the request
+   */
+  protocol?: GetProtocol | GetProtocol[];
+  /**
+   * Credential mediation requirement
+   */
+  mediation?: CredentialMediationRequirement;
+  /**
+   * Optional AbortSignal for request cancellation
+   */
+  signal?: AbortSignal;
+}
+
+/**
+ * Configuration for makeCreateOptions function
+ */
+export interface MakeCreateOptionsConfig {
+  /**
+   * Protocol(s) to use for the request
+   */
+  protocol?: CreateProtocol | CreateProtocol[];
+  /**
+   * Credential mediation requirement
+   */
+  mediation?: CredentialMediationRequirement;
+  /**
+   * Optional AbortSignal for request cancellation
+   */
+  signal?: AbortSignal;
+}
+
+/**
  * @see https://w3c-fedid.github.io/digital-credentials/#the-digitalcredentialgetrequest-dictionary
  */
 export interface DigitalCredentialGetRequest {
@@ -31,6 +67,7 @@ export interface DigitalCredentialRequestOptions {
 export interface CredentialRequestOptions {
   digital: DigitalCredentialRequestOptions;
   mediation: CredentialMediationRequirement;
+  signal?: AbortSignal;
 }
 
 /**
@@ -57,6 +94,7 @@ export interface DigitalCredentialCreationOptions {
 export interface CredentialCreationOptions {
   digital: DigitalCredentialCreationOptions;
   mediation: CredentialMediationRequirement;
+  signal?: AbortSignal;
 }
 
 /**
