@@ -173,7 +173,7 @@ function makeOptionsUnified(type, protocol, mediation, data, signal) {
       return makeOptionsInternal([protocol], mapping, data, mediation, signal);
     }
     throw new Error(
-      `Unknown protocol "${protocol}"" provided for operation type "${type}"`,
+      `Unknown protocol "${protocol}" provided for operation type "${type}"`,
     );
   }
 
@@ -212,7 +212,7 @@ function makeOptionsUnified(type, protocol, mediation, data, signal) {
 export function makeGetOptions(config = {}) {
   const { protocol = SUPPORTED_GET_PROTOCOL, mediation = "required", data, signal } = config;
   if (!protocol) {
-    throw new Error("No Protocol. Can't make get options.");
+    throw new Error("No protocol. Can't make get options.");
   }
   return /** @type {CredentialRequestOptions} */ (
     makeOptionsUnified("get", protocol, mediation, data, signal)
